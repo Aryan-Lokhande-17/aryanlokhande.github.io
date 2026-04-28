@@ -48,14 +48,22 @@
     .hero::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
+      left: 0; right: 0; bottom: -1px;
       height: 70px;
       background: linear-gradient(to top, #f8fafc 10%, rgba(248, 250, 252, 0));
     }
 
     .hero .container { position: relative; z-index: 2; }
+
+    .hero-profile {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
 
     .hero h1 { font-size: 3rem; font-weight: 700; letter-spacing: 0.3px; }
 
@@ -131,6 +139,26 @@
     .pub-card p,
     .blog-card p { color: #334155; }
 
+    .result-badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #1d4ed8;
+      margin-top: 10px;
+      margin-right: 6px;
+      font-weight: 500;
+    }
+
+    .result-badge.placeholder {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #64748b;
+      font-style: italic;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       border: none;
@@ -147,6 +175,126 @@
       padding: 10px 12px;
       list-style: none;
     }
+
+    .scopus-badge {
+      display: inline-block;
+      background: rgba(234, 88, 12, 0.08);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      color: #c2410c;
+      font-weight: 600;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── Achievements ── */
+    .achievement-card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      background: var(--surface);
+      backdrop-filter: blur(4px);
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.13);
+    }
+
+    /* Nvidia card special treatment */
+    .achievement-card.nvidia {
+      background: linear-gradient(135deg, rgba(118, 185, 0, 0.07) 0%, rgba(255,255,255,0.92) 60%);
+      border-color: rgba(118, 185, 0, 0.3);
+    }
+
+    .achievement-card.nvidia::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, #76b900, #4a7800);
+      border-radius: 18px 0 0 18px;
+    }
+
+    .nvidia-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(118, 185, 0, 0.1);
+      border: 1px solid rgba(118, 185, 0, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      color: #3d6200;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+
+    .nvidia-badge svg {
+      width: 14px; height: 14px; flex-shrink: 0;
+    }
+
+    .achievement-stat {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.15);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      color: #1d4ed8;
+      margin-top: 10px;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    .achievement-stat.green {
+      background: rgba(118, 185, 0, 0.08);
+      border-color: rgba(118, 185, 0, 0.25);
+      color: #3d6200;
+    }
+
+    /* ── CV Downloads ── */
+    .cv-card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      background: var(--surface);
+      backdrop-filter: blur(4px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cv-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.13);
+    }
+    .cv-card .cv-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .cv-card h5 { font-weight: 700; margin: 0; }
+    .cv-card p { color: #475569; font-size: 0.88rem; margin: 0; flex-grow: 1; }
+    .cv-audience-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .cv-audience-tag.tech { background: rgba(37,99,235,0.1); color: #1d4ed8; border: 1px solid rgba(37,99,235,0.2); }
+    .cv-audience-tag.research { background: rgba(139,92,246,0.1); color: #6d28d9; border: 1px solid rgba(139,92,246,0.2); }
 
     footer {
       background-color: #0f172a;
@@ -178,39 +326,43 @@
         <ul class="navbar-nav">
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
           <li class="nav-item"><a class="nav-link" href="#blogs">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cv">CV</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-<section class="hero">
-  <div class="container">
-    <h1>Aryan Lokhande</h1>
-    <p>AI & Data Science Undergraduate building practical, high-impact machine learning systems and intelligent products.</p>
-    <div class="hero-badges">
-      <span class="badge-pill">Machine Learning</span>
-      <span class="badge-pill">Deep Learning</span>
-      <span class="badge-pill">Computer Vision</span>
-      <span class="badge-pill">Data Science</span>
+  <section class="hero">
+    <div class="container">
+      <img src="My_pic.jpeg" alt="Aryan Lokhande" class="hero-profile">
+      <h1>Aryan Lokhande</h1>
+      <p>B.Tech AI &amp; Data Science · VIT Pune · CGPA 8.79 — Deep RL, hybrid physics-ML, and large-scale generative models. NVIDIA Academic Grant recipient · 2× Scopus publications.</p>
+      <div class="hero-badges">
+        <span class="badge-pill">Deep Reinforcement Learning</span>
+        <span class="badge-pill">Quantitative Finance</span>
+        <span class="badge-pill">Computer Vision</span>
+        <span class="badge-pill">LLM Systems</span>
+        <span class="badge-pill">Research</span>
+      </div>
+      <div class="mt-4 d-flex justify-content-center flex-wrap gap-2">
+        <a href="assets/pdf/Aryan_Lokhande_CV_1page.pdf" class="btn btn-light btn-lg btn-glow" target="_blank" rel="noopener">📄 CV — Tech / Finance</a>
+        <a href="assets/pdf/Aryan_Lokhande_CV_research.pdf" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">🔬 CV — Research</a>
+      </div>
     </div>
-    <div class="mt-4 d-flex justify-content-center flex-wrap gap-2">
-      <a href="assets/pdf/Aryan_Lokhande_CV.pdf" class="btn btn-light btn-lg btn-glow" target="_blank" rel="noopener">📄 View CV</a>
-      <a href="assets/pdf/Aryan_Lokhande_CV.pdf" class="btn btn-outline-light btn-lg" download>⬇️ Download CV</a>
-    </div>
-  </div>
-</section>
+  </section>
 
   <section id="about">
     <div class="container">
       <h2>About Me</h2>
-      <p class="section-subtitle">I’m a B.Tech student in Artificial Intelligence and Data Science at Vishwakarma Institute of Technology, Pune. I enjoy building intelligent systems that solve real-world problems using data, automation, and thoughtful user-centered design.</p>
+      <p class="section-subtitle">I'm a B.Tech student in Artificial Intelligence and Data Science at Vishwakarma Institute of Technology, Pune. I enjoy building intelligent systems that solve real-world problems using data, automation, and thoughtful engineering.</p>
       <div class="glass-card">
-        <p class="mb-0">I love experimenting with new technologies, understanding systems deeply, and turning ideas into polished prototypes. My long-term goal is to grow into a developer-researcher building impactful AI products that are useful, reliable, and human-friendly.</p>
+        <p class="mb-0">I work at the intersection of deep learning, reinforcement learning, and high-stakes domains — from financial derivatives to motorsport strategy. I'm drawn to problems where a model has to be right, not just accurate on a benchmark. Beyond the technical side, I read a lot, play chess, sketch occasionally, and follow motorsport closely enough that it has started influencing the problems I choose to work on.</p>
       </div>
     </div>
   </section>
@@ -219,14 +371,62 @@
     <div class="container">
       <h2>Education</h2>
       <ul class="timeline">
-        <li><strong>B.Tech in Artificial Intelligence & Data Science</strong> — Vishwakarma Institute of Technology, Pune (2023 - Present)</li>
-        <li><strong>12th (Science)</strong> — Garware College of Science and Arts (2021 - 2023)</li>
-        <li><strong>10th</strong> — Dr. Kalmadi Shamarao High School (2011 - 2021)</li>
+        <li><strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> — Vishwakarma Institute of Technology, Pune (2023 – 2027) · <strong>CGPA: 8.79 / 10</strong></li>
+        <li><strong>12th (Science)</strong> — MES Abasaheb Garware College, Pune (2021 – 2023) · 86.0%</li>
+        <li><strong>10th</strong> — Dr. Kalmadi Shamarao High School, Pune (2010 – 2021) · 90.8%</li>
       </ul>
     </div>
   </section>
 
-  <section id="skills">
+  <!-- ── ACHIEVEMENTS ── -->
+  <section id="achievements">
+    <div class="container">
+      <h2>Achievements</h2>
+      <p class="section-subtitle">Grants, recognitions, and milestones outside the classroom.</p>
+      <div class="row g-4">
+
+        <div class="col-md-7">
+          <div class="achievement-card nvidia">
+            <div class="nvidia-badge">
+              <!-- NVIDIA green "eye" wordmark approximation -->
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="6" fill="#76b900"/>
+                <text x="4" y="23" font-size="18" font-weight="900" fill="white" font-family="Arial">N</text>
+              </svg>
+              NVIDIA Academic Hardware Grant
+            </div>
+            <h5 class="mb-1" style="font-weight:700;">NVIDIA Academic Grant — 32,000 GPU Hours on A100s</h5>
+            <p style="color:#334155; margin-bottom: 8px;">
+              Received a competitive research grant from NVIDIA under their academic program, awarding <strong>32,000 compute hours on A100 GPUs</strong> to support deep-sky imaging research. The grant funds work on <strong>JWST Deep Field Reconstruction</strong> — applying deep learning to reconstruct, denoise, and enhance James Webb Space Telescope imagery beyond the sensor's native resolution and depth limits.
+            </p>
+            <p style="color:#334155; font-size:0.9rem; margin-bottom:0;">
+              The project explores diffusion-model-based and super-resolution architectures trained on simulated and real JWST data, leveraging the raw compute headroom of A100s to push the boundary of what ground-truth-free astronomical reconstruction can achieve.
+            </p>
+            <div>
+              <span class="achievement-stat green">32,000 A100 GPU Hours</span>
+              <span class="achievement-stat green">JWST Deep Field Reconstruction</span>
+              <span class="achievement-stat green">NVIDIA Academic Program</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="achievement-card h-100 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(255,255,255,0.92) 60%); border-color: rgba(37,99,235,0.2); border-left: 5px solid #2563eb;">
+            <div style="font-size:2rem; margin-bottom: 10px;">📄</div>
+            <h5 style="font-weight:700; margin-bottom:6px;">2× Scopus-Indexed Publications</h5>
+            <p style="color:#334155; font-size:0.9rem; margin-bottom:0;">Published two peer-reviewed research papers indexed in Scopus as an undergraduate — covering blockchain-based academic credential systems and programming language structural decomposition, both presented at the ACT 2025 international conference.</p>
+            <div>
+              <span class="achievement-stat">ACT 2025 Conference</span>
+              <span class="achievement-stat">Scopus Indexed</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="soft-section">
     <div class="container">
       <h2>Skills</h2>
       <div class="row g-4">
@@ -234,10 +434,10 @@
           <div class="glass-card">
             <h5>Technical Skills</h5>
             <ul class="skill-list ps-0 mb-0">
-              <li>Python, SQL, AWS</li>
-              <li>Machine Learning, Deep Learning, Data Science</li>
+              <li>Python, C/C++, Java</li>
+              <li>Machine Learning, Deep Learning, Reinforcement Learning</li>
               <li>PyTorch, OpenCV, MediaPipe</li>
-              <li>Languages: C/C++, Java</li>
+              <li>Data Science, Computer Vision</li>
             </ul>
           </div>
         </div>
@@ -255,89 +455,198 @@
     </div>
   </section>
 
- <section id="projects" class="soft-section">
-  <div class="container">
-    <h2>Projects</h2>
-    <div class="row g-4">
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>🏎️ F1 Race & Tyre Strategy Predictor</h5>
-          <p>Built a predictive model to forecast race outcomes and tyre strategies using LSTM networks trained on historical Formula 1 data.</p>
-          <a href="https://github.com/Aryan-Lokhande-17/F1-race-strat-predictor" class="btn btn-primary btn-sm">GitHub</a>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>♟️ Chess Engine (ResNet + MCTS)</h5>
-          <p>Developed a deep learning chess engine using PyTorch and Monte Carlo Tree Search, enabling intelligent move selection and strategy learning through self-play.</p>
-          <a href="https://github.com/Aryan-Lokhande-17/Chess-Engine" class="btn btn-primary btn-sm">GitHub</a>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>🌊 OceanFront – Intelligent Ocean Monitoring</h5>
-          <p>Created an AI-powered system that analyzes parameters like salinity and temperature to study oceanic behavior and climate insights.</p>
-          <a href="https://github.com/Aryan-Lokhande-17/OceanFront" class="btn btn-primary btn-sm">GitHub</a>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>🌾 KisaanSarthi</h5>
-          <p>Designed a farmer-assistance app that detects crop diseases, tracks weather and market trends, and connects users to government schemes.</p>
-          <a href="https://github.com/RajwardhanMali/KisaanSathi" class="btn btn-primary btn-sm">GitHub</a>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>🎓 Student Management System (Blockchain)</h5>
-          <p>Built a blockchain-based student record verification system with IPFS storage, enhancing transparency and data integrity.</p>
-          <a href="https://github.com/Aryan-Lokhande-17/Student-Credential-Distribution-system" class="btn btn-primary btn-sm">GitHub</a>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="project-card glass-card">
-          <h5>🏋️ Gym-AI</h5>
-          <p>Developed a computer vision–based exercise correction assistant using OpenCV and MediaPipe to track posture and count reps in real time.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-  <section id="publications">
+  <section id="projects">
     <div class="container">
-      <h2>Publications</h2>
-      <div class="pub-card glass-card mb-3">
-        <h5>Student Management System using Blockchain (2025)</h5>
-        <p><em>GRENZE International Journal of Engineering and Technology</em></p>
-        <p>Co-authors: Prof. Dr. Shital Dongre, Aryan G. Lokhande, Vedang A. Mahajan, Lochan K. Gabhane</p>
-        <a href="https://thegrenze.com/index.php?display=page&view=journalabstract&absid=6061&id=8" class="btn btn-primary btn-sm">View Publication</a>
-      </div>
-      <div class="pub-card glass-card">
-        <h5>Gym-AI: A Computer Vision-Based Exercise Form Correction Assistant (2024)</h5>
-        <p><em>Mukt Shabd Journal</em></p>
-        <p>Co-authors: Prof. Amruta Bhawarthi, Aryan Lokhande, Devraj Lokhande, Lochan Gabhane, Ajinkya Lende, Pradhynan L</p>
-        <a href="https://shabdbooks.com/volume-13-issue-11-november-2024" class="btn btn-primary btn-sm">View Publication</a>
+      <h2>Projects</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🌌 JWST Deep Field Reconstruction</h5>
+            <p>Leveraging <strong>32,000 NVIDIA A100 GPU hours</strong> (awarded via NVIDIA Academic Grant) to train diffusion-model and super-resolution architectures on James Webb Space Telescope deep-field imagery. The goal: reconstruct and enhance JWST observations beyond the sensor's native depth and resolution limits without ground-truth supervision.</p>
+            <div>
+              <span class="result-badge placeholder">Reconstruction PSNR: [In Progress]</span>
+              <span class="result-badge placeholder">SSIM vs baseline: [In Progress]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>📈 Derivative Hedging via Reinforcement Learning</h5>
+            <p>Trained a deep RL agent (PPO) on simulated options market environments to dynamically hedge financial derivatives. Combined policy gradient methods with a neural network value function (512→256→128, ELU activations) to minimize portfolio variance and hedge error across volatile market conditions — outperforming static Black-Scholes delta hedging baselines across 12 LSE instruments (equities, oil, gold, FX) over a 2020–2024 training period with FY2025-26 out-of-sample validation.</p>
+            <div>
+              <span class="result-badge">Sharpe: +3.925 vs BS +0.883 (4.4× · p=0.032)</span>
+              <span class="result-badge">Hedge error: 0.00010 vs BS 0.00310 (96.8% reduction · Levene p&lt;0.0001)</span>
+            </div>
+            <div class="mt-3">
+              <a href="https://github.com/Aryan-Lokhande-17/Derivative-Hedging-using-RL-DL" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🏎️ F1 Race & Tyre Strategy Predictor</h5>
+            <p>Hybrid physics-ML pipeline for Formula 1 tyre degradation modelling and pit-stop window optimisation. The core insight: a pure LSTM on raw lap times catastrophically fails at track generalisation (RMSE 50.3s on leave-one-track-out Bahrain holdout) because it conflates degradation signal with track-baseline lap time. Hybrid Option 3 decouples these by first fitting a lap-time baseline model, then training the LSTM on <em>degradation-adjusted</em> residuals only — reducing the learning target from multi-second variation to sub-millisecond noise. The resulting residual distribution is sharply centred near zero (density peak ~4,000 at ±0.000s), versus Option 2's broad, right-skewed tail. Feature set: compound age, tyre compound, lap delta, track temperature, position history, and stint index.</p>
+            <div>
+              <span class="result-badge">Hybrid Opt3 RMSE: 0.0003s · MAE: 0.0001s</span>
+              <span class="result-badge">Hybrid Opt2 RMSE: 0.0017s · MAE: 0.0015s</span>
+              <span class="result-badge">Pure LSTM RMSE: 50.33s (167× worse — LOTO Bahrain)</span>
+            </div>
+            <div class="mt-3">
+              <a href="https://github.com/Aryan-Lokhande-17/F1-race-strat-predictor" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>♟️ Chess Engine (AlphaZero-Style: ResNet + MCTS)</h5>
+            <p>End-to-end self-play chess engine replicating the AlphaZero training loop in PyTorch. Architecture: dual-headed ResNet (8 residual blocks, 256 channels, 17-plane board encoding) with a policy head outputting a 4,672-move distribution and a value head estimating win probability. Tree search uses MCTS with PUCT exploration guided by the policy prior; resignation is triggered dynamically (threshold −0.80, patience 6 plies) to reduce wasted compute on decided positions. Training runs iterative self-play → replay buffer (100K samples) → supervised update cycles — identical to the original AlphaZero pipeline. Temperature annealing governs move diversity in the opening vs. decisive endgame play.</p>
+            <div>
+              <span class="result-badge">Elo ≈ 1900 (self-play evaluation)</span>
+              <span class="result-badge">Competitive vs. Stockfish depth 8</span>
+              <span class="result-badge">8 res-blocks · 256ch · 1000 MCTS sims/move</span>
+            </div>
+            <div class="mt-3">
+              <a href="https://github.com/Aryan-Lokhande-17/Chess-Engine" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🌊 OceanFront – Cloud-Native Ocean Intelligence Platform</h5>
+            <p>LLM-orchestrated, cloud-native ocean intelligence system integrating real-time buoy telemetry ingestion (INCOIS Indian Ocean Network) via OpenTelemetry, a multi-model ML forecasting layer (Random Forest, Gradient Boosting, LSTM), and a Groq-powered LLM that translates natural language queries into structured database and inference workflows. The entire stack is containerised with Docker and orchestrated via Kubernetes. The LSTM forecasting head achieves the lowest error on mixed-layer depth prediction; ensemble learning over the full model set reduces RMSE further vs. any single model. <em>Published — IEEE (under review).</em></p>
+            <div>
+              <span class="result-badge">LSTM RMSE: 5.3 × 10⁻⁵ m (MLD forecasting)</span>
+              <span class="result-badge">Full ensemble vs. no-ensemble: 89% RMSE reduction</span>
+              <span class="result-badge">XGBoost RMSE: 5.0 × 10⁻⁴ m · RF: 2.1 × 10⁻³ m</span>
+            </div>
+            <div class="mt-3">
+              <a href="https://github.com/Aryan-Lokhande-17/OceanFront" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🌾 KisaanSarthi</h5>
+            <p>Farmer-assistance platform integrating a CNN-based crop disease detection model with real-time weather and market trend APIs, and a government scheme recommendation engine — built to assist smallholder farmers with actionable, data-driven decisions.</p>
+            <div class="mt-3">
+              <a href="https://github.com/RajwardhanMali/KisaanSathi" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🎓 Student Management System (Blockchain)</h5>
+            <p>Blockchain-based academic credential verification system using IPFS for decentralised document storage, smart contracts for tamper-proof record management, and a web interface for institutional access — published and Scopus-indexed.</p>
+            <div class="mt-3">
+              <a href="https://github.com/Aryan-Lokhande-17/Student-Credential-Distribution-system" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="project-card glass-card">
+            <h5>🏋️ Gym-AI</h5>
+            <p>Real-time exercise form correction assistant using OpenCV and MediaPipe pose estimation to track joint angles, detect form deviations, and count repetitions — published and Scopus-indexed.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <section id="blogs" class="soft-section">
+  <section id="publications" class="soft-section">
+    <div class="container">
+      <h2>Publications</h2>
+
+      <div class="pub-card glass-card mb-3">
+        <h5>
+          Student Management System using Blockchain (2025)
+          <span class="scopus-badge">Scopus Indexed</span>
+        </h5>
+        <p><em>GRENZE International Journal of Engineering and Technology &nbsp;·&nbsp; 16th International Conference on Advances in Computing, Control and Telecommunication Technologies (ACT 2025)</em></p>
+        <p>Co-authors: Prof. Dr. Shital Dongre, Aryan G. Lokhande, Vedang A. Mahajan, Lochan K. Gabhane</p>
+        <a href="https://thegrenze.com/index.php?display=page&view=journalabstract&absid=6061&id=8" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View Publication</a>
+      </div>
+
+      <div class="pub-card glass-card mb-3">
+        <h5>
+          Pattern Matching and Structural Decomposition in Programming Language (2025)
+          <span class="scopus-badge">Scopus Indexed</span>
+        </h5>
+        <p><em>16th International Conference on Advances in Computing, Control and Telecommunication Technologies (ACT 2025)</em></p>
+        <p>Co-authors: Vayadande K., Gabhane L., Lokhande A., Lende A., Lohar P., Lokhande D.</p>
+        <a href="https://openurl.ebsco.com/EPDB%3Agcd%3A12%3A22508508/detailv2?sid=ebsco%3Aplink%3Ascholar&id=ebsco%3Agcd%3A186855681&crl=c&link_origin=scholar.google.com" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View Publication</a>
+      </div>
+
+      <div class="pub-card glass-card mb-3">
+        <h5>
+          OceanFront: An LLM-Orchestrated Cloud-Native Framework for Real-Time Ocean Intelligence (2025)
+          <span style="display:inline-block; background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.2); border-radius:6px; padding:2px 8px; font-size:0.72rem; color:#1d4ed8; font-weight:600; margin-left:8px; vertical-align:middle;">IEEE Submitted</span>
+        </h5>
+        <p><em>IEEE (under review), 2025</em></p>
+        <p>Co-authors: Prof. Dr. Shital Dongre, Aryan G. Lokhande, Manas Kshirsagar, Lochan K. Gabhane, Parth Ambilkanthwar, Vedang A. Mahajan</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CV DOWNLOADS ── -->
+  <section id="cv" class="soft-section">
+    <div class="container">
+      <h2>Curriculum Vitae</h2>
+      <p class="section-subtitle">Two versions, optimised for different audiences. Both compile from LaTeX — source available on GitHub.</p>
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <div class="cv-card">
+            <div class="cv-icon">📄</div>
+            <div>
+              <span class="cv-audience-tag tech">Big Tech · Quant Finance · DS Roles</span>
+            </div>
+            <h5>One-Page CV</h5>
+            <p>Dense, ATS-optimised single page. All quantitative results, key skills, and publications — everything a recruiter needs in a 10-second scan. Targets software engineering, quant research, and data science roles at Google, Jane Street, Citadel, Two Sigma, etc.</p>
+            <div class="d-flex gap-2 flex-wrap mt-auto pt-2">
+              <a href="assets/pdf/Aryan_Lokhande_CV_1page.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">📄 View PDF</a>
+              <a href="assets/pdf/Aryan_Lokhande_CV_1page.pdf" class="btn btn-outline-secondary btn-sm" download>⬇️ Download</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cv-card" style="border-color: rgba(139,92,246,0.25); background: linear-gradient(135deg, rgba(139,92,246,0.04) 0%, rgba(255,255,255,0.9) 60%);">
+            <div class="cv-icon">🔬</div>
+            <div>
+              <span class="cv-audience-tag research">Research Labs · PhD Applications · ML Internships</span>
+            </div>
+            <h5>Research CV — 2 Pages</h5>
+            <p>Full academic CV with detailed methodology, experimental results, ablation context, and complete publication list. Written to give research supervisors and lab PIs enough depth to evaluate technical rigor without needing to read the papers first.</p>
+            <div class="d-flex gap-2 flex-wrap mt-auto pt-2">
+              <a href="assets/pdf/Aryan_Lokhande_CV_research.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">📄 View PDF</a>
+              <a href="assets/pdf/Aryan_Lokhande_CV_research.pdf" class="btn btn-outline-secondary btn-sm" download>⬇️ Download</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="blogs">
     <div class="container">
       <h2>Blogs</h2>
-      <p class="section-subtitle">I’ll be sharing write-ups about my projects, experiments, and lessons from AI development.</p>
+      <p class="section-subtitle">Write-ups about projects, experiments, and lessons from AI development.</p>
       <div class="row g-4">
         <div class="col-md-8 col-lg-6">
           <div class="blog-card glass-card">
             <h5>📝 Reinforcement Learning vs Deep Learning</h5>
-            <p class="mb-3">A short comparison of reinforcement learning and deep learning with practical context and key differences.</p>
+            <p class="mb-3">A technical comparison of reinforcement learning and deep learning — covering architecture differences, training paradigms, and when to use each in real-world systems.</p>
             <a href="https://medium.com/@aryanlokhande51/reinforcement-learning-vs-deep-learning-9fe5abee78b8" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Read on Medium</a>
           </div>
         </div>
@@ -345,12 +654,13 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="soft-section">
     <div class="container text-center">
       <h2>Contact</h2>
       <p>📧 <a href="mailto:aryanlokhande51@gmail.com">aryanlokhande51@gmail.com</a></p>
       <p>💼 <a href="https://www.linkedin.com/in/aryan-g-lokhande/" target="_blank" rel="noopener">LinkedIn: Aryan G. Lokhande</a></p>
       <p>🌐 <a href="https://github.com/Aryan-Lokhande-17" target="_blank" rel="noopener">GitHub: Aryan-Lokhande-17</a></p>
+      <p>🔬 <a href="https://orcid.org/0009-0001-1408-5290" target="_blank" rel="noopener">ORCID: 0009-0001-1408-5290</a></p>
     </div>
   </section>
 
